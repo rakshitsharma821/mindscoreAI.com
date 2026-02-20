@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { Sora } from 'next/font/google'
 import { Providers } from '@/components/providers'
 import './globals.css'
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sora',
+})
 
 export const metadata: Metadata = {
   title: 'MindScoreAI - AI Mental Wellness Tracking',
@@ -12,8 +19,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F6F4FF' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#FFF8F1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1220' },
   ],
 };
 
@@ -27,7 +34,7 @@ export default function RootLayout({
       <head>
         <meta charSet="utf-8" />
       </head>
-      <body>
+      <body className={sora.className}>
         <Providers>
           {children}
         </Providers>

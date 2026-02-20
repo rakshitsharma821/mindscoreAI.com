@@ -62,7 +62,7 @@ function MarketCard({ market, onPredict }: { market: Market; onPredict: (id: str
   
   if (market.status === 'resolved') {
     return (
-      <Card className="p-6 rounded-3xl border-0 shadow-lg">
+      <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
         <div className="flex items-center gap-2 mb-4">
           <CheckCircle className={`w-5 h-5 ${market.result ? 'text-green-500' : 'text-muted-foreground'}`} />
           <span className="text-sm font-medium text-muted-foreground">Resolved</span>
@@ -86,7 +86,7 @@ function MarketCard({ market, onPredict }: { market: Market; onPredict: (id: str
   
   if (market.status === 'pending') {
     return (
-      <Card className="p-6 rounded-3xl border-0 shadow-lg opacity-80">
+      <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm opacity-80">
         <div className="flex items-center gap-2 mb-4">
           <Clock className="w-5 h-5 text-amber-500" />
           <span className="text-sm font-medium text-muted-foreground">Awaiting Result</span>
@@ -102,7 +102,7 @@ function MarketCard({ market, onPredict }: { market: Market; onPredict: (id: str
   }
   
   return (
-    <Card className="p-6 rounded-3xl border-0 shadow-lg">
+    <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
       <div className="flex items-center gap-2 mb-4">
         <TrendingUp className="w-5 h-5 text-primary" />
         <span className="text-sm font-medium text-muted-foreground">Open Prediction</span>
@@ -193,7 +193,7 @@ export default function MarketsPage() {
   const resolvedMarkets = marketList.filter(m => m.status === 'resolved')
   
   return (
-    <div className="px-4 py-6 max-w-2xl mx-auto">
+    <div className="px-4 py-6 max-w-3xl mx-auto">
       <div className="mb-8">
         <h1 className="text-2xl font-bold mb-2">Prediction Markets</h1>
         <p className="text-muted-foreground">

@@ -42,7 +42,7 @@ export default function OnboardingPage() {
   }
 
   const handleConnectWallet = () => {
-    // In production, this would connect to a wallet
+    // Wallet already connected, go to check-in
     router.push('/app/check-in')
   }
 

@@ -1,21 +1,95 @@
-"use client";
-import { useState } from "react";
-import { sendEmotion } from "@/lib/api";
+'use client'
 
-export default function Home() {
-  const [text, setText] = useState("");
-  const [result, setResult] = useState<any>(null);
+import Link from 'next/link'
+import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { MessageCircle, FileText, Activity, ArrowRight, Shield } from 'lucide-react'
 
-  async function handleSubmit() {
-    const data = await sendEmotion(text);
-    setResult(data);
-  }
-
+export default function AppHomePage() {
   return (
-    <div className="p-6">
-      <textarea value={text} onChange={e => setText(e.target.value)} className="border p-2"/>
-      <button onClick={handleSubmit} className="bg-black text-white px-4 py-2 mt-2">Analyze</button>
-      {result && <div className="mt-4">Emotion: {result.emotion} <br/> Score: {result.score}</div>}
+    <div className="px-4 py-6 max-w-5xl mx-auto space-y-6">
+      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/85 backdrop-blur-sm p-6 sm:p-8 shadow-xl">
+        <div className="absolute -top-14 -right-10 h-40 w-40 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-accent/15 blur-3xl" />
+        <div className="relative z-10">
+          <p className="text-sm text-muted-foreground mb-2">Welcome back</p>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+            Your Wellness Command Center
+          </h1>
+          <p className="text-muted-foreground max-w-2xl mb-6">
+            Start a guided emotional assessment, generate a structured report, and continue care follow-up from one place.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/app/check-in">
+              <Button className="h-11 rounded-2xl font-semibold px-5">
+                Start Assessment
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <Link href="/app/trends">
+              <Button variant="outline" className="h-11 rounded-2xl font-semibold px-5 bg-transparent">
+                View Trends
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card className="rounded-3xl border border-border/70 p-5 bg-card/85 backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center mb-4">
+            <MessageCircle className="w-5 h-5 text-primary" />
+          </div>
+          <h3 className="font-semibold mb-2">Guided Check-In</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Answer 15 focused questions to establish your emotional baseline.
+          </p>
+          <Link href="/app/check-in" className="text-sm text-primary font-medium">
+            Open Check-In
+          </Link>
+        </Card>
+
+        <Card className="rounded-3xl border border-border/70 p-5 bg-card/85 backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-secondary/30 flex items-center justify-center mb-4">
+            <FileText className="w-5 h-5 text-primary" />
+          </div>
+          <h3 className="font-semibold mb-2">Clinical Report</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Generate a structured summary with risk level and recommended next steps.
+          </p>
+          <Link href="/app/check-in" className="text-sm text-primary font-medium">
+            Generate Report
+          </Link>
+        </Card>
+
+        <Card className="rounded-3xl border border-border/70 p-5 bg-card/85 backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center mb-4">
+            <Activity className="w-5 h-5 text-primary" />
+          </div>
+          <h3 className="font-semibold mb-2">Progress Tracking</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Track mood trends and monitor wellness patterns over time.
+          </p>
+          <Link href="/app/trends" className="text-sm text-primary font-medium">
+            See Trends
+          </Link>
+        </Card>
+      </section>
+
+      <Card className="rounded-3xl border border-border/70 p-5 sm:p-6 bg-muted/30">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center">
+            <Shield className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h3 className="font-semibold mb-1">Privacy-first workflow</h3>
+            <p className="text-sm text-muted-foreground">
+              This flow is designed for anonymous use. Personal identifiers are not required to complete assessment and report generation.
+            </p>
+          </div>
+        </div>
+      </Card>
     </div>
-  );
+  )
 }
+

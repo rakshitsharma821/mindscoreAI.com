@@ -60,8 +60,8 @@ function AnimatedScore({ score }: { score: number }) {
         />
         <defs>
           <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7BC47F" />
-            <stop offset="100%" stopColor="#7C6AE6" />
+            <stop offset="0%" stopColor="var(--chart-4)" />
+            <stop offset="100%" stopColor="var(--primary)" />
           </linearGradient>
         </defs>
       </svg>
@@ -98,7 +98,7 @@ export default function ScorePage() {
           isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
       >
-        <Card className="p-8 rounded-3xl border-0 shadow-xl text-center">
+        <Card className="p-8 rounded-3xl border border-border/70 shadow-xl text-center bg-card/90 backdrop-blur-sm">
           <div className="flex items-center justify-center gap-2 mb-6">
             <Sparkles className="w-5 h-5 text-primary" />
             <span className="text-sm font-medium text-muted-foreground">Your Wellness Score</span>

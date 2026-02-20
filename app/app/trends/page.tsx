@@ -116,7 +116,7 @@ export default function TrendsPage() {
   const [selectedTab, setSelectedTab] = useState<'personal' | 'city' | 'campus'>('personal')
   
   return (
-    <div className="px-4 py-6 max-w-2xl mx-auto">
+    <div className="px-4 py-6 max-w-3xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-bold mb-2">Trends</h1>
         <p className="text-muted-foreground">
@@ -148,7 +148,7 @@ export default function TrendsPage() {
       
       {selectedTab === 'personal' && (
         <div className="space-y-6">
-          <Card className="p-6 rounded-3xl border-0 shadow-lg">
+          <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold">Weekly Wellness Score</h3>
               <span className="text-sm text-muted-foreground">Last 7 days</span>
@@ -166,7 +166,7 @@ export default function TrendsPage() {
             </div>
           </Card>
           
-          <Card className="p-6 rounded-3xl border-0 shadow-lg">
+          <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
             <h3 className="font-semibold mb-4">Insights</h3>
             <div className="space-y-3">
               {[
@@ -187,7 +187,7 @@ export default function TrendsPage() {
       {selectedTab === 'city' && (
         <div className="space-y-6">
           <Link href="/app/city-index">
-            <Card className="p-6 rounded-3xl border-0 shadow-xl bg-gradient-to-br from-primary/5 to-transparent cursor-pointer hover:shadow-2xl transition-shadow">
+            <Card className="p-6 rounded-3xl border border-border/70 shadow-xl bg-card/90 backdrop-blur-sm bg-gradient-to-br from-primary/5 to-transparent cursor-pointer hover:shadow-2xl transition-shadow">
               <div className="flex items-center gap-2 mb-2">
                 <MapPin className="w-5 h-5 text-primary" />
                 <span className="text-sm font-medium text-muted-foreground">Featured</span>
@@ -202,7 +202,7 @@ export default function TrendsPage() {
             </Card>
           </Link>
           
-          <Card className="p-6 rounded-3xl border-0 shadow-lg">
+          <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
             <h3 className="font-semibold mb-4">City Rankings</h3>
             <div className="space-y-3">
               {cityData.map((city, index) => (
@@ -232,7 +232,7 @@ export default function TrendsPage() {
       
       {selectedTab === 'campus' && (
         <div className="space-y-6">
-          <Card className="p-6 rounded-3xl border-0 shadow-lg">
+          <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm">
             <div className="flex items-center gap-2 mb-4">
               <Building2 className="w-5 h-5 text-primary" />
               <h3 className="font-semibold">Campus Focus Index</h3>
@@ -264,7 +264,7 @@ export default function TrendsPage() {
             </div>
           </Card>
           
-          <Card className="p-6 rounded-3xl border-0 shadow-lg text-center">
+          <Card className="p-6 rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm text-center">
             <h3 className="font-semibold mb-2">Share Your Campus</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Invite classmates to participate and unlock campus insights

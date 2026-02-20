@@ -4,15 +4,15 @@
 
 /* MindScoreAI Design System */
 :root {
-  /* Light Mode - Violet Calm */
-  --bg-primary: #F6F4FF;
+  /* Light Mode - Coastal Dawn */
+  --bg-primary: #FFF8F1;
   --bg-surface: #FFFFFF;
-  --color-primary: #7C6AE6;
-  --color-secondary: #9F8CFF;
-  --color-accent: #C6BFFF;
-  --color-success: #7BC47F;
-  --text-primary: #2A2734;
-  --text-secondary: #6B6780;
+  --color-primary: #0E7490;
+  --color-secondary: #F59E0B;
+  --color-accent: #FB7185;
+  --color-success: #22C55E;
+  --text-primary: #1F2937;
+  --text-secondary: #64748B;
   
   /* Motion tokens */
   --motion-press: 120ms;
@@ -20,84 +20,84 @@
   --motion-reveal: 600ms;
   
   /* Shadcn tokens mapped to MindScoreAI */
-  --background: #F6F4FF;
-  --foreground: #2A2734;
+  --background: #FFF8F1;
+  --foreground: #1F2937;
   --card: #FFFFFF;
-  --card-foreground: #2A2734;
+  --card-foreground: #1F2937;
   --popover: #FFFFFF;
-  --popover-foreground: #2A2734;
-  --primary: #7C6AE6;
+  --popover-foreground: #1F2937;
+  --primary: #0E7490;
   --primary-foreground: #FFFFFF;
-  --secondary: #C6BFFF;
-  --secondary-foreground: #2A2734;
-  --muted: #F0EDFF;
-  --muted-foreground: #6B6780;
-  --accent: #9F8CFF;
+  --secondary: #FFE7BA;
+  --secondary-foreground: #1F2937;
+  --muted: #FFF1DE;
+  --muted-foreground: #64748B;
+  --accent: #FB7185;
   --accent-foreground: #FFFFFF;
-  --destructive: #E07A7A;
+  --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --border: #E8E4F7;
-  --input: #E8E4F7;
-  --ring: #7C6AE6;
-  --chart-1: #7C6AE6;
-  --chart-2: #9F8CFF;
-  --chart-3: #C6BFFF;
-  --chart-4: #7BC47F;
-  --chart-5: #F0EDFF;
+  --border: #F3DFCD;
+  --input: #F3DFCD;
+  --ring: #0E7490;
+  --chart-1: #0E7490;
+  --chart-2: #F59E0B;
+  --chart-3: #FB7185;
+  --chart-4: #22C55E;
+  --chart-5: #FFF1DE;
   --radius: 1rem;
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #2A2734;
-  --sidebar-primary: #7C6AE6;
+  --sidebar-foreground: #1F2937;
+  --sidebar-primary: #0E7490;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F0EDFF;
-  --sidebar-accent-foreground: #2A2734;
-  --sidebar-border: #E8E4F7;
-  --sidebar-ring: #7C6AE6;
+  --sidebar-accent: #FFF1DE;
+  --sidebar-accent-foreground: #1F2937;
+  --sidebar-border: #F3DFCD;
+  --sidebar-ring: #0E7490;
 }
 
 .dark {
-  /* Dark Mode - AMOLED Black */
-  --bg-primary: #000000;
-  --bg-surface: #0A0A0A;
-  --color-primary: #8B7CFF;
-  --color-secondary: #A89BFF;
-  --color-accent: #C6BFFF;
-  --text-primary: #F5F5F5;
-  --text-secondary: #B0B0B0;
+  /* Dark Mode - Ocean Night */
+  --bg-primary: #0B1220;
+  --bg-surface: #101A2D;
+  --color-primary: #22D3EE;
+  --color-secondary: #F59E0B;
+  --color-accent: #FB7185;
+  --text-primary: #E5E7EB;
+  --text-secondary: #94A3B8;
   
   /* Shadcn tokens mapped */
-  --background: #000000;
-  --foreground: #F5F5F5;
-  --card: #0A0A0A;
-  --card-foreground: #F5F5F5;
-  --popover: #0A0A0A;
-  --popover-foreground: #F5F5F5;
-  --primary: #8B7CFF;
+  --background: #0B1220;
+  --foreground: #E5E7EB;
+  --card: #101A2D;
+  --card-foreground: #E5E7EB;
+  --popover: #101A2D;
+  --popover-foreground: #E5E7EB;
+  --primary: #22D3EE;
   --primary-foreground: #000000;
-  --secondary: #1A1A2E;
-  --secondary-foreground: #F5F5F5;
-  --muted: #1A1A2E;
-  --muted-foreground: #B0B0B0;
-  --accent: #A89BFF;
+  --secondary: #2B1D10;
+  --secondary-foreground: #E5E7EB;
+  --muted: #1A253B;
+  --muted-foreground: #94A3B8;
+  --accent: #FB7185;
   --accent-foreground: #000000;
-  --destructive: #C97070;
-  --destructive-foreground: #F5F5F5;
-  --border: #1F1F3A;
-  --input: #1F1F3A;
-  --ring: #8B7CFF;
-  --chart-1: #8B7CFF;
-  --chart-2: #A89BFF;
-  --chart-3: #C6BFFF;
-  --chart-4: #7BC47F;
-  --chart-5: #1A1A2E;
-  --sidebar: #0A0A0A;
-  --sidebar-foreground: #F5F5F5;
-  --sidebar-primary: #8B7CFF;
+  --destructive: #F87171;
+  --destructive-foreground: #E5E7EB;
+  --border: #1E2E48;
+  --input: #1E2E48;
+  --ring: #22D3EE;
+  --chart-1: #22D3EE;
+  --chart-2: #F59E0B;
+  --chart-3: #FB7185;
+  --chart-4: #22C55E;
+  --chart-5: #1A253B;
+  --sidebar: #101A2D;
+  --sidebar-foreground: #E5E7EB;
+  --sidebar-primary: #22D3EE;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #1A1A2E;
-  --sidebar-accent-foreground: #F5F5F5;
-  --sidebar-border: #1F1F3A;
-  --sidebar-ring: #8B7CFF;
+  --sidebar-accent: #1A253B;
+  --sidebar-accent-foreground: #E5E7EB;
+  --sidebar-border: #1E2E48;
+  --sidebar-ring: #22D3EE;
 }
 
 @layer base {
@@ -117,6 +117,9 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(14, 116, 144, 0.09) 0, transparent 38%),
+      radial-gradient(circle at 100% 10%, rgba(251, 113, 133, 0.1) 0, transparent 42%);
   }
   
   /* Safe area insets for mobile */

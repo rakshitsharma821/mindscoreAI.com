@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Moon, Sun, MessageCircle, BarChart3, TrendingUp, Shield, Users, MapPin } from 'lucide-react'
+import { MindScoreAILogo } from '@/components/MindScoreAILogo'
 
 interface AnimatedCounterProps {
   target: number
@@ -77,20 +78,17 @@ export default function LandingPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
+      <div className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-primary/15 blur-3xl" />
+      <div className="pointer-events-none absolute top-24 -right-20 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/75 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">M</span>
-            </div>
-            <span className="font-semibold text-lg">MindScoreAI</span>
-          </div>
+          <MindScoreAILogo className="w-10 h-10" />
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <Link href="/onboarding">
-              <Button className="rounded-2xl px-6 h-11 font-medium">
+            <Link href="/signup">
+              <Button className="rounded-2xl px-6 h-11 font-semibold shadow-md shadow-primary/20">
                 Get Started
               </Button>
             </Link>
@@ -99,13 +97,17 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-28 pb-16 px-4 sm:px-6">
+      <section className="pt-28 pb-16 px-4 sm:px-6 relative">
         <div 
-          className={`max-w-3xl mx-auto text-center transition-all duration-[var(--motion-reveal)] ${
+          className={`max-w-4xl mx-auto text-center transition-all duration-[var(--motion-reveal)] ${
             isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-balance mb-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/75 px-4 py-2 text-xs sm:text-sm mb-6">
+            <span className="h-2 w-2 rounded-full bg-secondary" />
+            Private by default. Reward-driven growth.
+          </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-balance mb-6 tracking-tight">
             Track How You Feel.{' '}
             <span className="text-primary">Predict How You'll Improve.</span>
           </h1>
@@ -114,19 +116,19 @@ export default function LandingPage() {
             Understand yourself better, one conversation at a time.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/onboarding">
+            <Link href="/signup">
               <Button 
                 size="lg" 
-                className="w-full sm:w-auto rounded-2xl px-8 h-14 text-lg font-medium shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all duration-[var(--motion-transition)]"
+                className="w-full sm:w-auto rounded-2xl px-8 h-14 text-lg font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 transition-all duration-[var(--motion-transition)]"
               >
-                Check In Anonymously
+                Start Anonymously
               </Button>
             </Link>
             <Link href="/demo">
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="w-full sm:w-auto rounded-2xl px-8 h-14 text-lg font-medium bg-transparent"
+                className="w-full sm:w-auto rounded-2xl px-8 h-14 text-lg font-semibold bg-card/60 backdrop-blur-sm"
               >
                 Watch Demo
               </Button>
@@ -166,7 +168,7 @@ export default function LandingPage() {
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/15 flex items-center justify-center mb-6">
                   <item.icon className="w-7 h-7 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
@@ -178,16 +180,16 @@ export default function LandingPage() {
       </section>
 
       {/* City Stress Index Preview */}
-      <section id="counter-section" className="py-16 px-4 sm:px-6 bg-muted/30">
+      <section id="counter-section" className="py-16 px-4 sm:px-6 bg-muted/25">
         <div className="max-w-4xl mx-auto">
-          <Card className="p-8 sm:p-12 rounded-3xl border-0 shadow-xl overflow-hidden relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+          <Card className="p-8 sm:p-12 rounded-3xl border border-border/70 shadow-xl overflow-hidden relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-4">
                 <MapPin className="w-5 h-5 text-primary" />
                 <span className="text-sm font-medium text-muted-foreground">City Stress Index</span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-bold mb-2">San Francisco</h3>
+              <h3 className="text-3xl sm:text-4xl font-bold mb-2 tracking-tight">San Francisco</h3>
               <div className="flex items-baseline gap-3 mb-6">
                 <span className="text-6xl sm:text-7xl font-bold text-primary">
                   <AnimatedCounter target={67} />
@@ -248,7 +250,7 @@ export default function LandingPage() {
       </section>
 
       {/* Social Proof */}
-      <section className="py-16 px-4 sm:px-6 bg-muted/30">
+      <section className="py-16 px-4 sm:px-6 bg-muted/25">
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
             <Users className="w-5 h-5 text-primary" />
@@ -281,10 +283,10 @@ export default function LandingPage() {
           <p className="text-lg text-muted-foreground mb-8">
             Start your first anonymous check-in today. It takes less than 5 minutes.
           </p>
-          <Link href="/onboarding">
+          <Link href="/signup">
             <Button 
               size="lg" 
-              className="rounded-2xl px-10 h-14 text-lg font-medium shadow-lg shadow-primary/20"
+              className="rounded-2xl px-10 h-14 text-lg font-semibold shadow-lg shadow-primary/30"
             >
               Get Started Free
             </Button>

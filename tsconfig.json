@@ -1,42 +1,50 @@
 {
   "compilerOptions": {
+    /* Target & Module */
     "target": "ES2020",
-    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "lib": [
       "ES2020",
       "DOM",
       "DOM.Iterable"
     ],
-    "module": "ESNext",
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
+    /* JSX */
     "jsx": "react-jsx",
-    /* Linting */
+    /* Strict TypeScript Checks */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    /* Next.js */
+    "forceConsistentCasingInFileNames": true,
+    /* Interoperability */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    /* Next.js / Bundler settings */
+    "isolatedModules": true,
+    "noEmit": true,
     "incremental": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    /* Base paths for cleaner imports */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    /* Class fields */
+    "useDefineForClassFields": true,
+    /* Plugins */
     "plugins": [
       {
         "name": "next"
       }
     ],
-    "baseUrl": ".",
-    "paths": {
-    "@/*": ["./*"]
-   },
-    "allowJs": true,
-    "forceConsistentCasingInFileNames": true
+    "skipLibCheck": true
   },
+  /* Files to include */
   "include": [
     "next-env.d.ts",
     "**/*.ts",
@@ -44,6 +52,7 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
+  /* Exclude node_modules */
   "exclude": [
     "node_modules"
   ]

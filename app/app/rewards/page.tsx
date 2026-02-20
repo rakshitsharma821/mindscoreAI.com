@@ -163,7 +163,7 @@ export default function RewardsPage() {
   const winRate = Math.round((predictionHistory.filter(p => p.status === 'won').length / predictionHistory.filter(p => p.status !== 'pending').length) * 100)
   
   return (
-    <div className="px-4 py-6 max-w-2xl mx-auto">
+    <div className="px-4 py-6 max-w-3xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-bold mb-2">Rewards</h1>
         <p className="text-muted-foreground">
@@ -172,7 +172,7 @@ export default function RewardsPage() {
       </div>
       
       {/* Balance Card */}
-      <Card className="p-6 rounded-3xl border-0 shadow-xl bg-gradient-to-br from-primary/5 via-transparent to-accent/5 mb-6">
+      <Card className="p-6 rounded-3xl border border-border/70 shadow-xl bg-card/90 backdrop-blur-sm bg-gradient-to-br from-primary/5 via-transparent to-accent/5 mb-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
             <Wallet className="w-6 h-6 text-primary" />
@@ -212,7 +212,7 @@ export default function RewardsPage() {
       </div>
       
       {/* Prediction History */}
-      <Card className="rounded-3xl border-0 shadow-lg overflow-hidden">
+      <Card className="rounded-3xl border border-border/70 shadow-lg bg-card/90 backdrop-blur-sm overflow-hidden">
         <div className="p-4 border-b border-border">
           <h3 className="font-semibold">Prediction History</h3>
         </div>

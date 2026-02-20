@@ -108,7 +108,7 @@ export default function WalletConnectPage() {
           Privacy notice: Your personal data and sensitive information are not stored.
         </p>
 
-        <div className="mb-4 rounded-lg border border-cyan-300/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-100">
+        <div className="mb-4 rounded-lg border border-cyan-200/40 bg-gradient-to-r from-cyan-500/20 to-sky-500/20 px-3 py-2 text-xs text-cyan-50">
           {metaMaskDetected
             ? detectedAccount
               ? `MetaMask detected. Connected account: ${detectedAccount.slice(0, 8)}...${detectedAccount.slice(-6)}`
@@ -124,7 +124,7 @@ export default function WalletConnectPage() {
 
         <Button
           onClick={handleMetaMaskConnect}
-          className="w-full h-11 font-semibold !bg-cyan-500 hover:!bg-cyan-400 !text-white mb-4 disabled:!bg-cyan-500/70 disabled:!text-white"
+          className="w-full h-11 font-semibold mb-4 !text-white shadow-[0_8px_30px_rgba(34,211,238,0.25)] bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 disabled:opacity-70 disabled:cursor-not-allowed"
           disabled={isLoading}
         >
           <ExternalLink className="w-4 h-4 mr-2" />

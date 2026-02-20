@@ -1,71 +1,85 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { generateWalletToken } from '@/lib/blockchain'
 import { MindScoreAILogo } from '@/components/MindScoreAILogo'
-import { ExternalLink, ArrowRight } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 
 export default function WalletConnectPage() {
-  const [walletAddress, setWalletAddress] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [metaMaskDetected, setMetaMaskDetected] = useState(false)
+  const [detectedAccount, setDetectedAccount] = useState<string | null>(null)
   const router = useRouter()
 
-  const handleManualConnect = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
+  const getSignMessage = (address: string) =>
+    `MindScoreAI wallet verification\nAddress: ${address}\nTime: ${new Date().toISOString()}`
 
-    const address = walletAddress.trim()
-    if (!address) {
-      setError('Please enter a wallet address.')
-      return
+  const getMetaMaskProvider = () => {
+    const eth = window.ethereum
+    if (!eth) return null
+    if (eth.isMetaMask) return eth
+    if (Array.isArray(eth.providers)) {
+      return eth.providers.find((p: any) => p?.isMetaMask) || null
     }
-
-    if (address.startsWith('msai_')) {
-      setError('This is your signup token. Please enter a wallet address that starts with 0x.')
-      return
-    }
-
-    if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
-      setError('Invalid wallet address. Please enter a valid Ethereum-style address (0x...).')
-      return
-    }
-
-    try {
-      setIsLoading(true)
-      await generateWalletToken(address)
-      router.push('/app/check-in')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to connect wallet')
-    } finally {
-      setIsLoading(false)
-    }
+    return null
   }
+
+  useEffect(() => {
+    const init = async () => {
+      const provider = getMetaMaskProvider()
+      if (!provider) return
+
+      setMetaMaskDetected(true)
+      try {
+        const accounts = await provider.request({ method: 'eth_accounts' })
+        if (Array.isArray(accounts) && accounts[0]) {
+          setDetectedAccount(accounts[0])
+        }
+      } catch {
+        // keep silent here; user can still click connect manually
+      }
+    }
+
+    void init()
+  }, [])
 
   const handleMetaMaskConnect = async () => {
     setError('')
     try {
-      if (!window.ethereum) {
+      const provider = getMetaMaskProvider()
+      if (!provider) {
         setError('MetaMask not installed. Please install MetaMask browser extension.')
         return
       }
 
       setIsLoading(true)
 
-      const accounts = await window.ethereum.request({
+      const accounts = await provider.request({
         method: 'eth_requestAccounts',
       })
 
       const address = accounts[0]
+      setDetectedAccount(address)
 
-      await generateWalletToken(address)
+      const signMessage = getSignMessage(address)
+      const signature = await provider.request({
+        method: 'personal_sign',
+        params: [signMessage, address],
+      })
+
+      await generateWalletToken(address, signature, signMessage)
       router.push('/app/check-in')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to connect MetaMask')
+      const message = err instanceof Error ? err.message : 'Failed to connect MetaMask'
+      if (message.toLowerCase().includes('user rejected')) {
+        setError('Signature request was rejected. Please approve it in MetaMask to continue.')
+      } else {
+        setError(message)
+      }
     } finally {
       setIsLoading(false)
     }
@@ -85,11 +99,22 @@ export default function WalletConnectPage() {
           Connect Wallet
         </h1>
         <p className="text-center text-slate-300 mb-8">
-          Wallet connection is optional. You can skip and continue in guest mode.
+          Wallet connection is required to continue.
+        </p>
+        <p className="text-center text-slate-400 text-sm mb-4">
+          MetaMask flow includes a signature prompt for authentication.
         </p>
         <p className="text-center text-slate-400 text-sm mb-6">
           Privacy notice: Your personal data and sensitive information are not stored.
         </p>
+
+        <div className="mb-4 rounded-lg border border-cyan-300/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-100">
+          {metaMaskDetected
+            ? detectedAccount
+              ? `MetaMask detected. Connected account: ${detectedAccount.slice(0, 8)}...${detectedAccount.slice(-6)}`
+              : 'MetaMask detected. Click connect to authorize this site.'
+            : 'MetaMask not detected. Install MetaMask to continue.'}
+        </div>
 
         {error && (
           <div className="bg-red-500/20 border border-red-500/50 text-red-200 px-4 py-3 rounded-lg mb-4 text-sm">
@@ -97,38 +122,13 @@ export default function WalletConnectPage() {
           </div>
         )}
 
-        <form onSubmit={handleManualConnect} className="space-y-3 mb-4">
-          <Input
-            value={walletAddress}
-            onChange={(e) => setWalletAddress(e.target.value)}
-            placeholder="Enter wallet address (0x...)"
-            className="h-11 bg-slate-900/40 border-slate-500/40 text-slate-100 placeholder:text-slate-400"
-          />
-          <Button
-            type="submit"
-            className="w-full h-11 font-semibold bg-cyan-600 hover:bg-cyan-700 text-white"
-            disabled={isLoading}
-          >
-            {isLoading ? 'Connecting...' : 'Connect Wallet Address'}
-          </Button>
-        </form>
-
         <Button
           onClick={handleMetaMaskConnect}
-          className="w-full h-11 font-semibold bg-amber-500 hover:bg-amber-600 text-slate-900 mb-3"
+          className="w-full h-11 font-semibold !bg-cyan-500 hover:!bg-cyan-400 !text-white mb-4 disabled:!bg-cyan-500/70 disabled:!text-white"
           disabled={isLoading}
         >
           <ExternalLink className="w-4 h-4 mr-2" />
-          {isLoading ? 'Connecting...' : 'Connect with MetaMask'}
-        </Button>
-
-        <Button
-          onClick={() => router.push('/app/check-in')}
-          variant="outline"
-          className="w-full h-11 font-semibold border-slate-500 text-slate-100 hover:bg-slate-800"
-        >
-          <ArrowRight className="w-4 h-4 mr-2" />
-          Skip for now
+          {isLoading ? 'Connecting...' : detectedAccount ? 'Continue with MetaMask' : 'Connect with MetaMask'}
         </Button>
 
         <div className="mt-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700/60">

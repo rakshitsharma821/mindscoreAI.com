@@ -5,8 +5,8 @@
 /* MindScoreAI Design System */
 :root {
   /* Light Mode - Coastal Dawn */
-  --bg-primary: #FFF8F1;
-  --bg-surface: #FFFFFF;
+  --bg-primary: #F3ECE3;
+  --bg-surface: #FAF3E9;
   --color-primary: #0E7490;
   --color-secondary: #F59E0B;
   --color-accent: #FB7185;
@@ -20,38 +20,38 @@
   --motion-reveal: 600ms;
   
   /* Shadcn tokens mapped to MindScoreAI */
-  --background: #FFF8F1;
+  --background: #F3ECE3;
   --foreground: #1F2937;
-  --card: #FFFFFF;
+  --card: #FAF3E9;
   --card-foreground: #1F2937;
-  --popover: #FFFFFF;
+  --popover: #FAF3E9;
   --popover-foreground: #1F2937;
   --primary: #0E7490;
   --primary-foreground: #FFFFFF;
-  --secondary: #FFE7BA;
+  --secondary: #F9D8A3;
   --secondary-foreground: #1F2937;
-  --muted: #FFF1DE;
+  --muted: #EFE0CE;
   --muted-foreground: #64748B;
   --accent: #FB7185;
   --accent-foreground: #FFFFFF;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
-  --border: #F3DFCD;
-  --input: #F3DFCD;
+  --border: #DBC8B1;
+  --input: #DBC8B1;
   --ring: #0E7490;
   --chart-1: #0E7490;
   --chart-2: #F59E0B;
   --chart-3: #FB7185;
   --chart-4: #22C55E;
-  --chart-5: #FFF1DE;
+  --chart-5: #EFE0CE;
   --radius: 1rem;
-  --sidebar: #FFFFFF;
+  --sidebar: #F9F1E7;
   --sidebar-foreground: #1F2937;
   --sidebar-primary: #0E7490;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #FFF1DE;
+  --sidebar-accent: #EFE0CE;
   --sidebar-accent-foreground: #1F2937;
-  --sidebar-border: #F3DFCD;
+  --sidebar-border: #DBC8B1;
   --sidebar-ring: #0E7490;
 }
 
@@ -118,8 +118,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-image:
-      radial-gradient(circle at 0% 0%, rgba(14, 116, 144, 0.09) 0, transparent 38%),
-      radial-gradient(circle at 100% 10%, rgba(251, 113, 133, 0.1) 0, transparent 42%);
+      radial-gradient(circle at 0% 0%, rgba(14, 116, 144, 0.16) 0, transparent 40%),
+      radial-gradient(circle at 100% 8%, rgba(251, 113, 133, 0.14) 0, transparent 42%),
+      radial-gradient(circle at 40% 100%, rgba(245, 158, 11, 0.1) 0, transparent 46%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(243, 236, 227, 0.78) 100%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.1) 0, transparent 40%),
+      radial-gradient(circle at 100% 10%, rgba(251, 113, 133, 0.12) 0, transparent 45%);
   }
   
   /* Safe area insets for mobile */

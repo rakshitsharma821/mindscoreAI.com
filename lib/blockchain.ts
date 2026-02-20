@@ -1,11 +1,19 @@
-export async function generateWalletToken(walletAddress: string) {
+export async function generateWalletToken(
+  walletAddress: string,
+  signature?: string,
+  signedMessage?: string
+) {
   try {
     console.log('🔵 Generating wallet token for:', walletAddress);
     
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/blockchain/token`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ address: walletAddress }),
+      body: JSON.stringify({
+        address: walletAddress,
+        signature: signature || null,
+        signedMessage: signedMessage || null,
+      }),
     });
 
     console.log('🟢 Response status:', res.status);
@@ -19,6 +27,9 @@ export async function generateWalletToken(walletAddress: string) {
     // Store wallet token in localStorage
     localStorage.setItem('walletToken', data.token);
     localStorage.setItem('walletAddress', walletAddress);
+    if (signature) {
+      localStorage.setItem('walletSignature', signature);
+    }
     
     // Also store in cookies for middleware access
     document.cookie = `walletToken=${data.token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Strict`;
